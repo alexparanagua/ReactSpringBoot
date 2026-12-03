@@ -1,3 +1,5 @@
+import { Button } from "./button";
+
 interface ImageCardProps {
     nome?: string;
     tamanho?: string;
@@ -30,7 +32,7 @@ export const ImageCard: React.FC<ImageCardProps> = (props: ImageCardProps) => {
                 <h5 className="text-xl font-semibold mb-2 text-gray-600">{props.nome+'.'+props.extension}</h5>
                 <p className="text-gray-600">{formatBytes(props.tamanho)}</p>
                 <p className="text-gray-600">{props.dataUpload}</p>
-                <p><button className="border px-2 bg-gray-300" onClick={download}>Download</button></p>
+                <p><Button onClick={download} label="Download" color="bg-gray-300"/></p>
             </div>
         </div>
     )
