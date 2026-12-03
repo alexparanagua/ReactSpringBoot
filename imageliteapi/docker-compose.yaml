@@ -30,7 +30,19 @@ services:
             condition: service_healthy
     networks:
       - app-network
-
+  appapi:
+    build:
+      dockerfile: Dockerfile
+    container_name: imageliteapi
+    restart: on-failure
+    depends_on:
+      - db
+    ports:
+      - "8081:8081"
+    networks:
+        - app-network
+    environment:
+        POSTGRES_HOST: db
 networks:
   app-network:
     driver: bridge
