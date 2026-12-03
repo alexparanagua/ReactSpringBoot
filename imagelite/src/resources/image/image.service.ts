@@ -2,7 +2,7 @@ import {Image} from './image.resource'
 import { useAuth } from '@/resources'
 
 class ImageService {
-    baseURL: string = 'http://localhost:8081/v1/images';
+    baseURL: string = process.env.NEXT_PUBLIC_API_BASE_URL + '/v1/images';
     auth = useAuth();
 
     async buscar( query: string = "", extension: string = "") : Promise<Image[]> {
