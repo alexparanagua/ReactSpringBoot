@@ -23,3 +23,17 @@ sudo kill \<PID\>
 #### Executar aplicação
 - Executar o comando:
   - `java -jar target/imageliteapi-0.0.1-SNAPSHOT.jar --spring.profiles.active=production`
+
+### subir apenas dockefile
+- Executar o comando para buildar a imagem do docker:
+  - `docker build -t imageliteapi .`
+#### subir a imagem do docker
+- Executar o comando para subir a imagem do docker:
+  - `sudo docker run --rm -it \
+  -p 8081:8081 \
+  --network imageliteapi_app-network \
+  -e POSTGRES_HOST=db \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/imagelite \
+  -e SPRING_DATASOURCE_USERNAME=postgres \
+  -e SPRING_DATASOURCE_PASSWORD=postgres \
+  imageliteapi` (--rm e -it são opcionais, mas úteis para testes)
