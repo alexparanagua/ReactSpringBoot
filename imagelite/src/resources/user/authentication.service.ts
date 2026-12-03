@@ -2,7 +2,7 @@ import {AccessToken, Credentials, User, UserSessionToken} from './user.resource'
 import jwt from 'jwt-decode'
 
 class AuthService {
-    baseURL: string = process.env.NEXT_PUBLIC_API_BASE_URL + '/v1/users';
+    baseURL: string = process.env.NEXT_PUBLIC_API_URL + '/v1/users';
     static AUTH_PARAM: string = "_auth";
 
     async authenticate(credentials: Credentials) : Promise<AccessToken> {

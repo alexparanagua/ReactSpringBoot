@@ -3,10 +3,11 @@ FROM mirror.gcr.io/library/maven:3.9.9-eclipse-temurin-21-alpine AS build
 WORKDIR /app
 
 ### copiar dependencias
-COPY . .
-RUN mvn dependency:resolve
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
 ##build app
-RUN mvn clean package -DskipTests
+COPY src ./src
+RUN mvn clean package -DskipTests -B
 
 #imagem final com j21
 FROM mirror.gcr.io/library/eclipse-temurin:21-jre-alpine
