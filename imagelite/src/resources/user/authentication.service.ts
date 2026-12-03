@@ -53,20 +53,29 @@ class AuthService {
     }
 
     setUserSession(userSessionToken: UserSessionToken){
-        localStorage.setItem(AuthService.AUTH_PARAM, JSON.stringify(userSessionToken))
+        try {
+            localStorage.setItem(AuthService.AUTH_PARAM, JSON.stringify(userSessionToken))
+        } catch (error) {
+            console.error("Error saving user session token:", error);
+        }
     }
 
     getUserSession() : UserSessionToken | null{
         if (typeof window === "undefined") {
             return null;
         }
+        try{
+            const authString = localStorage.getItem(AuthService.AUTH_PARAM);
 
-        const authString = localStorage.getItem(AuthService.AUTH_PARAM);
-        if(!authString){
-            return null
+            if(!authString){
+                return null
+            }
+            const token: UserSessionToken = JSON.parse(authString)
+            return token; 
+        } catch (error) {
+            console.error("Error parsing user session token:", error);
+            return null;
         }
-        const token: UserSessionToken = JSON.parse(authString)
-        return token; 
     }
 
     isSessionValid() : boolean {
@@ -85,7 +94,11 @@ class AuthService {
     }
 
     invalidateSession() : void {
-        localStorage.removeItem(AuthService.AUTH_PARAM);
+        try {
+            localStorage.removeItem(AuthService.AUTH_PARAM);
+        } catch (error) {
+            console.error("Error removing user session token:", error);
+        }
     }
 }
 
